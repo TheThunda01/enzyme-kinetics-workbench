@@ -1,10 +1,10 @@
 # Enzyme kinetics workbench
 
-How much can an enzyme-kinetics curve tell us about its parameters?
-
-This project fits a classic saturating model to the 23 archived observations in R's `Puromycin` dataset. It examines residuals, parameter uncertainty and the effect of removing high-concentration observations. Enzyme kinetics studies reaction rates; parameters are the constants defining a model’s curve. A separate mathematical exercise examines how substrate concentration range affects local parameter information.
+Fit a reaction-rate curve to the 23 archived observations in R’s Puromycin dataset, then repeat the fit after removing the high concentrations. The model estimates a limiting rate and the concentration at which the rate reaches half that limit. Comparing the two fits shows how much the upper end of the measured range contributes to each estimate.
 
 ## Why this project
+
+For all 12 observations labeled `treated`, the model estimated a maximum rate of **212.68 counts/min/min**. With only the six observations at or below 0.11 ppm, the estimate fell to **174.50 counts/min/min**. Both fits use the same experiment, so the difference shows how much the estimated maximum depends on the concentration range. [Compare the saved estimates](results/parameter_estimates.csv) · [Explore the fitted curves](docs/profile-explorer.md)
 
 In [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md), this is the introductory study: how measurement range constrains what a fitted model can explain.
 
