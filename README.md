@@ -1,10 +1,12 @@
 # Enzyme kinetics workbench
 
-Fit a reaction-rate curve to the 23 archived observations in R’s Puromycin dataset, then repeat the fit after removing the high concentrations. The model estimates a limiting rate and the concentration at which the rate reaches half that limit. Comparing the two fits shows how much the upper end of the measured range contributes to each estimate.
+How much do the highest concentrations tell us about a reaction’s maximum rate? Using all 12 observations labeled `treated` in R’s Puromycin dataset gave an estimated maximum of **212.68 counts/min/min**. Using only the six at or below 0.11 parts per million gave **174.50 counts/min/min**.
+
+[See the measured points and fits](results/fitted_curves.png) · [Compare estimates](results/parameter_estimates.csv) · [Explore the curves](docs/profile-explorer.md) · [Run the analysis](#quick-start)
 
 ## Why this project
 
-For all 12 observations labeled `treated`, the model estimated a maximum rate of **212.68 counts/min/min**. With only the six observations at or below 0.11 ppm, the estimate fell to **174.50 counts/min/min**. Both fits use the same experiment, so the difference shows how much the estimated maximum depends on the concentration range. [Compare the saved estimates](results/parameter_estimates.csv) · [Explore the fitted curves](docs/profile-explorer.md)
+The archive contains 23 observations across two groups. The model estimates a limiting rate and the concentration at which the rate reaches half that limit. Comparing two fits to the same group shows how much those estimates depend on the measured range.
 
 In [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md), this is the introductory study: how measurement range constrains what a fitted model can explain.
 
