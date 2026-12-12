@@ -5,7 +5,7 @@
     "results/summary.json": "71fd74fe18cbfc06a9df685b97cf76c61369ecf830149cc66ea5ed05c33ca7ee",
     "results/km_profiles.csv": "8fd4f5bca9e5254e5fbc42a3a5235c2066b97473fdcfd8c1e1c8c9dd7dc0e08f"
   },
-  "builder_sha256": "e5f7ad6bed4af68dfd7a6794ab90fc811a4f44eef986186324419f0f204408c1",
+  "builder_sha256": "065633eefe07459da2648481193f02f7ff37816484a120b6e3b3469be1cf741c",
   "versions": {
     "plotly": "7.1.0",
     "numpy": "2.3.5",
@@ -16,7 +16,7 @@
   "checks": "All saved profile Vmax, RSS and likelihood ratios recomputed against archived observations before rendering.",
   "scope": "Visualization of saved conditional fits; no new fitting, biological inference, or interval calibration.",
   "output_sha256": {
-    "profile-explorer.html": "e6435fdc946eac0a673659c2b99c773f953605cff15fb068dfbcb4be02954bb4",
+    "profile-explorer.html": "77e7d029b2b42e5ea1faded820c9ce58d1517d2bb30749a1bf171916265868ee",
     "profile-preview.png": "ad1d5fb396e0f9daec8ccf958caf475fd61ff495256b874bafa8eff5294ed7a3"
   }
 }

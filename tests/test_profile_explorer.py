@@ -1,4 +1,6 @@
 import csv
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -20,6 +22,17 @@ class ProfileExplorerChecks(unittest.TestCase):
             self.assertEqual(sum(o['included'] for o in observations), group['fit']['n'])
             if group['scope'] == 'low_range_only':
                 self.assertTrue(any(not o['included'] for o in observations))
+
+    def test_distributed_explorer_matches_the_receipt(self):
+        folder = ROOT / 'examples/profile-explorer'
+        receipt = json.loads((folder / 'manifest.json').read_bytes())
+        def digest(path):
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertEqual(receipt['builder_sha256'], digest(ROOT / 'tools/build_profile_explorer.py'))
+        for filename, sha in receipt['output_sha256'].items():
+            self.assertEqual(digest(folder / filename), sha, filename)
+        for filename, sha in receipt['input_sha256'].items():
+            self.assertEqual(digest(ROOT / filename), sha, filename)
 
     def test_changed_profile_objective_or_parameter_is_rejected(self):
         for field in ('profile_vmax','rss','likelihood_ratio'):

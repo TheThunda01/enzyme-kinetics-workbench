@@ -1,6 +1,6 @@
 # Enzyme kinetics workbench
 
-How much do the highest concentrations tell us about a reaction’s maximum rate? Using all 12 observations labeled `treated` in R’s Puromycin dataset gave an estimated maximum of **212.68 counts/min/min**. Using only the six at or below 0.11 parts per million gave **174.50 counts/min/min**.
+How much do the highest concentrations tell us about a reaction’s maximum rate? Using all 12 observations labeled `treated` in [R’s Puromycin dataset](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gave an estimated maximum of **212.68 counts/min/min**. Using only the six at or below 0.11 parts per million gave **174.50 counts/min/min**.
 
 [See the measured points and fits](results/fitted_curves.png) · [Compare estimates](results/parameter_estimates.csv) · [Explore the curves](docs/profile-explorer.md) · [Run the analysis](#quick-start)
 
@@ -8,9 +8,14 @@ How much do the highest concentrations tell us about a reaction’s maximum rate
 
 The archive contains 23 observations across two groups. The model estimates a limiting rate and the concentration at which the rate reaches half that limit. Comparing two fits to the same group shows how much those estimates depend on the measured range.
 
-In [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md), this is the introductory study: how measurement range constrains what a fitted model can explain.
+The [saved estimates](results/parameter_estimates.csv) show how the measured range changes the fitted limit. Each comparison uses the same group label. The archived observations cannot establish why the labels differ.
 
-You can trace every estimate to a pinned input and inspect the assumptions behind each interval. Residuals show observed rates minus fitted values; uncertainty describes how strongly the data constrain the parameters under stated assumptions. Together, these checks help distinguish a fitted curve from evidence about a biological mechanism.
+| Archived label | All concentrations | At or below 0.11 ppm |
+| --- | ---: | ---: |
+| Treated | 212.68 (12 rows) | 174.50 (6 rows) |
+| Untreated | 160.28 (11 rows) | 126.75 (6 rows) |
+
+Values are estimated limiting rates in counts/min/min. This is the change in the radioactive count rate per minute, as defined in the [dataset documentation](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html). A row is an observation. The dataset does not identify independent biological replicates.
 
 Figure 1 illustrates why the measured range matters. Two curves have the same slope at zero but different limiting rates. Observing only a short rising segment can make those limits difficult to distinguish.
 
