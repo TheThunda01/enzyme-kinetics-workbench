@@ -2,7 +2,7 @@
 
 How much do the highest concentrations tell us about a reaction’s maximum rate? Using all 12 observations labeled `treated` in [R’s Puromycin dataset](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gave an estimated maximum of **212.68 counts/min/min**. Using only the six at or below 0.11 parts per million gave **174.50 counts/min/min**.
 
-[See the measured points and fits](results/fitted_curves.png) · [Compare estimates](results/parameter_estimates.csv) · [Explore the curves](docs/profile-explorer.md) · [Run the analysis](#quick-start)
+[See the measured points and fits](results/fitted_curves.png) · [Compare estimates](results/parameter_estimates.csv) · [Explore the curves](docs/profile-explorer.md) · [Check simulated coverage](examples/interval-coverage/report.md) · [Run the analysis](#quick-start)
 
 ## Why this project
 
@@ -68,7 +68,7 @@ python verify_kinetics.py --results-dir .reproduction --audit-dir .reproduction-
 
 ## Example results
 
-Table 1 summarizes the archived-data fits; Figure 2 shows the observations behind those summaries.
+For the treated label, the fitted limiting rate falls from 212.68 to 174.50 counts/min/min when the fit uses only concentrations at or below 0.11 ppm. Compare the `full_range` and `low_range_only` rows in the [parameter estimates](results/parameter_estimates.csv).
 
 **Table 1. Full-range fits to the archived labels.**
 
@@ -79,8 +79,6 @@ Table 1 summarizes the archived-data fits; Figure 2 shows the observations behin
 
 The source’s `counts/min/min` means change in radioactive count rate, `(counts/min)`, per minute of reaction time. It is not a turnover rate per enzyme.
 
-The fitted maximum rates depend on the measured range: retaining only the low-concentration observations gives 174.50 and 126.75 counts/min/min. Inspect that sensitivity before interpreting the model's asymptote, its limiting rate at very high concentration. These are separate descriptive fits, not an estimate of a causal treatment effect.
-
 ![Observed rates, fitted curves and marked extrapolation](results/fitted_curves.png)
 
 **Figure 2. Archived observations and fitted curves.** Source: [included Puromycin data](data/README.md) and [saved parameter estimates](results/parameter_estimates.csv). Dotted extensions are predictions outside the measured concentration range, not additional observations. These fits describe the labels separately and do not establish a treatment mechanism.
@@ -90,6 +88,14 @@ Across the 12 concentration-level refits, the largest absolute change in the app
 All 16 saved fits also pass the [independent numerical check](examples/numerical-verification/verification.json), using relative tolerance `1e-5` and absolute tolerance `1e-7` for parameters and residual sums of squares. This compares the same objective using different numerical code.
 
 Use the [interactive profile explorer](docs/profile-explorer.md) to inspect how each candidate Km changes the reoptimized Vmax and predicted curve. It retains excluded observations and marks extrapolation, making the low-range parameter tradeoff easier to inspect without changing the analysis.
+
+### How often do the intervals cover a known Km?
+
+The [coverage study](examples/interval-coverage/report.md) reuses the archived concentration grids and generates responses from a curve with known parameters. Each row in the report counts how often the fitted Km interval contains its generating value across 200 simulated datasets. On the untreated grid, the interval contained the generating Km in 183 of 200 full-range runs and 166 of 200 low-range runs. All 800 fits completed. The whiskers show [95% Wilson intervals for the simulated fractions](docs/methods.md#interval-coverage-in-simulated-data).
+
+![Simulated interval coverage on the full and low-range grids for both archived labels](examples/interval-coverage/coverage.png)
+
+Use a fresh directory for each run. Run `python interval_coverage.py --out .reproduction-coverage` to regenerate the chart and [counts](examples/interval-coverage/coverage.csv). This checks coverage for the declared curve and noise model. Whether that model describes the original archived errors remains an open question.
 
 ## Practical use and limitations
 

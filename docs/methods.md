@@ -47,6 +47,14 @@ The displayed interval endpoints solve $`T(K)=\chi^2_{1,0.95}`$, approximately 3
 
 This is an asymptotic profile-likelihood construction, not an exact small-sample interval or a calibrated bootstrap. Independence, constant variance, Gaussian noise and the mean curve are assumptions. The archive does not establish them, and the runs are small. The implementation uses the general profiling idea discussed by [Raue et al. (2009)](https://doi.org/10.1093/bioinformatics/btp358); it does not reuse their code or reproduce their analyses.
 
+### Interval coverage in simulated data
+
+The [coverage check](../interval_coverage.py) uses the four concentration grids from the [archived data](../data/puromycin.csv). Each simulation uses the same generating curve with a limiting rate of 180 counts/min/min, a half-saturation concentration of 0.06 ppm and independent Gaussian errors with a standard deviation of 6 counts/min/min. These are simulation choices. Only the concentration values and their repetition counts come from the archive.
+
+The script draws 200 response sets per grid from one seeded stream (182). It recomputes both profile endpoints in each fit. An open endpoint extends to the corresponding computational bound. A failed fit or profile contributes to the failure count and is excluded from the coverage denominator. With no completed fits, the fraction and both limits are undefined.
+
+The [saved table](../examples/interval-coverage/coverage.csv) reports the fraction of completed intervals containing 0.06. The plotted whiskers are [95% Wilson intervals](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html) for that fraction. They describe variation across simulation draws. The profile interval in a single fit answers a different question.
+
 ## Range sensitivity and hypothetical information
 
 Each label is also fitted using only $`S\leq0.11`$ ppm (`conc` is the concentration column), leaving six rows per label. These fits use the identical objective and uncertainty construction. The comparison is a deliberate loss-of-range exercise, not a data-driven threshold search or a recommended design.
