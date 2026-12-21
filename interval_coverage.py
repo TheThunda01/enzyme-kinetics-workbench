@@ -49,9 +49,11 @@ def study(frame, repeats, seed):
 
 
 def run(out, repeats=200, seed=182):
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Choose a new directory for the coverage report: {out}")
     frame, _ = load_data()
     table = study(frame, repeats, seed)
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True)
     table.to_csv(out / "coverage.csv", index=False, float_format="%.8g")
     fig, ax = plt.subplots(figsize=(7.4, 3.4), layout="constrained")
     positions = np.arange(len(table))
@@ -82,8 +84,11 @@ def run(out, repeats=200, seed=182):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "examples" / "interval-coverage")
+    parser.add_argument("--out", type=Path, default=ROOT / ".reproduction-coverage", help="New output directory")
     parser.add_argument("--repeats", type=int, default=200)
     parser.add_argument("--seed", type=int, default=182)
     args = parser.parse_args()
-    run(args.out, args.repeats, args.seed)
+    try:
+        run(args.out, args.repeats, args.seed)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
